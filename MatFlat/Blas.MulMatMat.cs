@@ -46,17 +46,17 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (k <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(k));
+                throw new ArgumentOutOfRangeException(nameof(k), $"The shared dimension must be greater than or equal to one, but was '{k}'.");
             }
 
             if (a == null)
@@ -68,19 +68,19 @@ namespace MatFlat
             {
                 if (lda < m)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                    throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
                 }
             }
             else if (transa == Transpose.Trans)
             {
                 if (lda < k)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                    throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'k = {k}', but was '{lda}'.");
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(transa));
+                throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
             }
 
             if (b == null)
@@ -92,19 +92,19 @@ namespace MatFlat
             {
                 if (ldb < k)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldb));
+                    throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'k = {k}', but was '{ldb}'.");
                 }
             }
             else if (transb == Transpose.Trans)
             {
                 if (ldb < n)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldb));
+                    throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldb}'.");
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(transb));
+                throw new ArgumentException($"The enum value '{transb}' is not supported.", nameof(transb));
             }
 
             if (c == null)
@@ -114,7 +114,7 @@ namespace MatFlat
 
             if (ldc < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldc));
+                throw new ArgumentOutOfRangeException(nameof(ldc), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldc}'.");
             }
 
             if (a == c || b == c)
@@ -227,17 +227,17 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (k <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(k));
+                throw new ArgumentOutOfRangeException(nameof(k), $"The shared dimension must be greater than or equal to one, but was '{k}'.");
             }
 
             if (a == null)
@@ -249,19 +249,19 @@ namespace MatFlat
             {
                 if (lda < m)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                    throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
                 }
             }
             else if (transa == Transpose.Trans)
             {
                 if (lda < k)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                    throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'k = {k}', but was '{lda}'.");
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(transa));
+                throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
             }
 
             if (b == null)
@@ -273,19 +273,19 @@ namespace MatFlat
             {
                 if (ldb < k)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldb));
+                    throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'k = {k}', but was '{ldb}'.");
                 }
             }
             else if (transb == Transpose.Trans)
             {
                 if (ldb < n)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldb));
+                    throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldb}'.");
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(transb));
+                throw new ArgumentException($"The enum value '{transb}' is not supported.", nameof(transb));
             }
 
             if (c == null)
@@ -295,7 +295,7 @@ namespace MatFlat
 
             if (ldc < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldc));
+                throw new ArgumentOutOfRangeException(nameof(ldc), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldc}'.");
             }
 
             if (a == c || b == c)
@@ -371,10 +371,10 @@ namespace MatFlat
         /// Computes a matrix multiplication <c>C = A * B</c>.
         /// </summary>
         /// <param name="transa">
-        /// Specifies whether the matrix A is treated as transposed or not.
+        /// Specifies how the matrix A is transposed or conjugated.
         /// </param>
         /// <param name="transb">
-        /// Specifies whether the matrix B is treated as transposed or not.
+        /// Specifies how the matrix B is transposed or conjugated.
         /// </param>
         /// <param name="m">
         /// The number of rows of the matrix A.
@@ -408,17 +408,17 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (k <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(k));
+                throw new ArgumentOutOfRangeException(nameof(k), $"The shared dimension must be greater than or equal to one, but was '{k}'.");
             }
 
             if (a == null)
@@ -430,19 +430,19 @@ namespace MatFlat
             {
                 if (lda < m)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                    throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
                 }
             }
             else if (transa == Transpose.Trans || transa == Transpose.ConjTrans)
             {
                 if (lda < k)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                    throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'k = {k}', but was '{lda}'.");
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(transa));
+                throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
             }
 
             if (b == null)
@@ -454,19 +454,19 @@ namespace MatFlat
             {
                 if (ldb < k)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldb));
+                    throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'k = {k}', but was '{ldb}'.");
                 }
             }
             else if (transb == Transpose.Trans || transb == Transpose.ConjTrans)
             {
                 if (ldb < n)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldb));
+                    throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldb}'.");
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(transb));
+                throw new ArgumentException($"The enum value '{transb}' is not supported.", nameof(transb));
             }
 
             if (c == null)
@@ -476,7 +476,7 @@ namespace MatFlat
 
             if (ldc < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldc));
+                throw new ArgumentOutOfRangeException(nameof(ldc), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldc}'.");
             }
 
             if (a == c || b == c)

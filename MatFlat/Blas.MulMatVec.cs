@@ -39,12 +39,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -54,7 +54,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (x == null)
@@ -64,7 +64,7 @@ namespace MatFlat
 
             if (incx <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incx));
+                throw new ArgumentOutOfRangeException(nameof(incx), $"The stride must be greater than or equal to one, but was '{incx}'.");
             }
 
             if (y == null)
@@ -74,7 +74,7 @@ namespace MatFlat
 
             if (incy <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incy));
+                throw new ArgumentOutOfRangeException(nameof(incy), $"The stride must be greater than or equal to one, but was '{incy}'.");
             }
 
             if (a == y || x == y)
@@ -101,7 +101,7 @@ namespace MatFlat
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(trans));
+                throw new ArgumentException($"The enum value '{trans}' is not supported.", nameof(trans));
             }
         }
 
@@ -139,12 +139,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -154,7 +154,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (x == null)
@@ -164,7 +164,7 @@ namespace MatFlat
 
             if (incx <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incx));
+                throw new ArgumentOutOfRangeException(nameof(incx), $"The stride must be greater than or equal to one, but was '{incx}'.");
             }
 
             if (y == null)
@@ -174,7 +174,7 @@ namespace MatFlat
 
             if (incy <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incy));
+                throw new ArgumentOutOfRangeException(nameof(incy), $"The stride must be greater than or equal to one, but was '{incy}'.");
             }
 
             if (a == y || x == y)
@@ -201,7 +201,7 @@ namespace MatFlat
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(trans));
+                throw new ArgumentException($"The enum value '{trans}' is not supported.", nameof(trans));
             }
         }
 
@@ -209,7 +209,7 @@ namespace MatFlat
         /// Computes a matrix-and-vector multiplication <c>y = A * x</c>.
         /// </summary>
         /// <param name="trans">
-        /// Specifies whether the matrix A is treated as transposed or not.
+        /// Specifies how the matrix A is transposed or conjugated.
         /// </param>
         /// <param name="m">
         /// The number of rows of the matrix A.
@@ -239,12 +239,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -254,7 +254,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (x == null)
@@ -264,7 +264,7 @@ namespace MatFlat
 
             if (incx <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incx));
+                throw new ArgumentOutOfRangeException(nameof(incx), $"The stride must be greater than or equal to one, but was '{incx}'.");
             }
 
             if (y == null)
@@ -274,7 +274,7 @@ namespace MatFlat
 
             if (incy <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incy));
+                throw new ArgumentOutOfRangeException(nameof(incy), $"The stride must be greater than or equal to one, but was '{incy}'.");
             }
 
             if (a == y || x == y)
@@ -318,7 +318,7 @@ namespace MatFlat
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(trans));
+                throw new ArgumentException($"The enum value '{trans}' is not supported.", nameof(trans));
             }
         }
     }

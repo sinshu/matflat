@@ -28,7 +28,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -38,7 +38,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (piv == null)
@@ -124,7 +124,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -134,7 +134,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (piv == null)
@@ -220,7 +220,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -230,7 +230,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (piv == null)

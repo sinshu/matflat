@@ -6,14 +6,14 @@ namespace MatFlat
     public static partial class Factorization
     {
         /// <summary>
-        /// Computes the Cholesky factorization of a Hermitian matrix.
+        /// Computes the Cholesky factorization of a symmetric positive definite matrix.
         /// </summary>
         /// <param name="n">
         /// The order of the matrix A.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the Hermitian matrix A.
+        /// On entry, the symmetric positive definite matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -21,7 +21,7 @@ namespace MatFlat
         /// the lower triangular part of A is not referenced.
         /// </para>
         /// <para>
-        /// On exit, the factor L from the Cholesky factorization <c>A = L * L^H</c>.
+        /// On exit, the factor L from the Cholesky factorization <c>A = L * L^T</c>.
         /// </para>
         /// </param>
         /// <param name="lda">
@@ -34,7 +34,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -44,7 +44,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             var colj = a;
@@ -87,14 +87,14 @@ namespace MatFlat
         }
 
         /// <summary>
-        /// Computes the Cholesky factorization of a Hermitian matrix.
+        /// Computes the Cholesky factorization of a symmetric positive definite matrix.
         /// </summary>
         /// <param name="n">
         /// The order of the matrix A.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the Hermitian matrix A.
+        /// On entry, the symmetric positive definite matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -102,7 +102,7 @@ namespace MatFlat
         /// the lower triangular part of A is not referenced.
         /// </para>
         /// <para>
-        /// On exit, the factor L from the Cholesky factorization <c>A = L * L^H</c>.
+        /// On exit, the factor L from the Cholesky factorization <c>A = L * L^T</c>.
         /// </para>
         /// </param>
         /// <param name="lda">
@@ -115,7 +115,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -125,7 +125,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             var colj = a;
@@ -168,14 +168,14 @@ namespace MatFlat
         }
 
         /// <summary>
-        /// Computes the Cholesky factorization of a Hermitian matrix.
+        /// Computes the Cholesky factorization of a Hermitian positive definite matrix.
         /// </summary>
         /// <param name="n">
         /// The order of the matrix A.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the Hermitian matrix A.
+        /// On entry, the Hermitian positive definite matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -196,7 +196,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -206,7 +206,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             var colj = a;

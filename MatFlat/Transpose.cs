@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace MatFlat
 {
@@ -8,22 +8,22 @@ namespace MatFlat
     public enum Transpose : int
     {
         /// <summary>
-        /// No transposition.
+        /// Does not transpose the matrix.
         /// </summary>
         NoTrans = 111,
 
         /// <summary>
-        /// Transpose the matrix.
+        /// Transposes the matrix.
         /// </summary>
         Trans = 112,
 
         /// <summary>
-        /// Conjugate and transpose the matrix.
+        /// Conjugates and transposes the matrix.
         /// </summary>
         ConjTrans = 113,
 
         /// <summary>
-        /// Conjugate the matrix without transposition.
+        /// Conjugates the matrix without transposition.
         /// </summary>
         ConjNoTrans = 114,
     }

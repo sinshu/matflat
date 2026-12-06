@@ -19,7 +19,7 @@ namespace MatFlat
         /// On entry, the M-by-N matrix to be factored.
         /// </para>
         /// <para>
-        /// On exit, the result of the QR decomposition are stored.
+        /// On exit, the result of the QR decomposition is stored.
         /// The format of the decomposition result is identical to that of Mapack.
         /// </para>
         /// </param>
@@ -33,12 +33,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -48,7 +48,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (rdiag == null)
@@ -58,7 +58,7 @@ namespace MatFlat
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             var colk = a;
@@ -102,7 +102,7 @@ namespace MatFlat
         /// On entry, the M-by-N matrix to be factored.
         /// </para>
         /// <para>
-        /// On exit, the result of the QR decomposition are stored.
+        /// On exit, the result of the QR decomposition is stored.
         /// The format of the decomposition result is identical to that of Mapack.
         /// </para>
         /// </param>
@@ -116,12 +116,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -131,7 +131,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (rdiag == null)
@@ -141,7 +141,7 @@ namespace MatFlat
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             var colk = a;
@@ -185,7 +185,7 @@ namespace MatFlat
         /// On entry, the M-by-N matrix to be factored.
         /// </para>
         /// <para>
-        /// On exit, the result of the QR decomposition are stored.
+        /// On exit, the result of the QR decomposition is stored.
         /// The format of the decomposition result is identical to that of Mapack.
         /// </para>
         /// </param>
@@ -199,12 +199,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -214,7 +214,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (rdiag == null)
@@ -224,7 +224,7 @@ namespace MatFlat
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             var colk = a;
@@ -283,12 +283,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -298,7 +298,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (q == null)
@@ -308,12 +308,12 @@ namespace MatFlat
 
             if (ldq < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldq));
+                throw new ArgumentOutOfRangeException(nameof(ldq), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldq}'.");
             }
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             for (var k = n - 1; k >= 0; k--)
@@ -362,12 +362,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -377,7 +377,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (q == null)
@@ -387,12 +387,12 @@ namespace MatFlat
 
             if (ldq < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldq));
+                throw new ArgumentOutOfRangeException(nameof(ldq), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldq}'.");
             }
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             for (var k = n - 1; k >= 0; k--)
@@ -417,7 +417,7 @@ namespace MatFlat
         }
 
         /// <summary>
-        /// Gets the orthogonal factor Q from the QR decomposition result.
+        /// Gets the unitary factor Q from the QR decomposition result.
         /// </summary>
         /// <param name="m">
         /// The number of rows of the source matrix.
@@ -432,7 +432,7 @@ namespace MatFlat
         /// The leading dimension of the source array.
         /// </param>
         /// <param name="q">
-        /// On exit, the orthogonal factor Q is stored.
+        /// On exit, the unitary factor Q is stored.
         /// </param>
         /// <param name="ldq">
         /// The leading dimension of the array Q.
@@ -441,12 +441,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -456,7 +456,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (q == null)
@@ -466,12 +466,12 @@ namespace MatFlat
 
             if (ldq < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldq));
+                throw new ArgumentOutOfRangeException(nameof(ldq), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldq}'.");
             }
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             for (var k = n - 1; k >= 0; k--)
@@ -523,12 +523,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -538,7 +538,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (r == null)
@@ -548,12 +548,12 @@ namespace MatFlat
 
             if (ldr < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldr));
+                throw new ArgumentOutOfRangeException(nameof(ldr), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldr}'.");
             }
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             var aColi = a;
@@ -602,12 +602,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -617,7 +617,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (r == null)
@@ -627,12 +627,12 @@ namespace MatFlat
 
             if (ldr < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldr));
+                throw new ArgumentOutOfRangeException(nameof(ldr), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldr}'.");
             }
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             var aColi = a;
@@ -682,12 +682,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -697,7 +697,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (r == null)
@@ -707,12 +707,12 @@ namespace MatFlat
 
             if (ldr < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldr));
+                throw new ArgumentOutOfRangeException(nameof(ldr), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldr}'.");
             }
 
             if (n > m)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to the number of columns.");
+                throw new ArgumentException($"The number of rows must be greater than or equal to the number of columns, but they were '{m}' and '{n}'.");
             }
 
             var aColi = a;

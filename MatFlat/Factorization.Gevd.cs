@@ -8,14 +8,14 @@ namespace MatFlat
     {
         /// <summary>
         /// Computes the generalized eigenvalue decomposition (GEVD) of
-        /// N-by-N symmetric positive definite matrices A and B.
+        /// an N-by-N symmetric matrix A and an N-by-N symmetric positive definite matrix B.
         /// </summary>
         /// <param name="n">
         /// The order of the matrices A and B.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the symmetric positive definite matrix A.
+        /// On entry, the symmetric matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -39,7 +39,7 @@ namespace MatFlat
         /// the lower triangular part of B is not referenced.
         /// </para>
         /// <para>
-        /// On exit, the factor L from the Cholesky factorization <c>B = L * L^H</c>.
+        /// On exit, the factor L from the Cholesky factorization <c>B = L * L^T</c>.
         /// </para>
         /// </param>
         /// <param name="ldb">
@@ -55,7 +55,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -65,7 +65,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (b == null)
@@ -75,7 +75,7 @@ namespace MatFlat
 
             if (ldb < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(ldb));
+                throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldb}'.");
             }
 
             if (w == null)
@@ -99,14 +99,14 @@ namespace MatFlat
 
         /// <summary>
         /// Computes the generalized eigenvalue decomposition (GEVD) of
-        /// N-by-N symmetric positive definite matrices A and B.
+        /// an N-by-N symmetric matrix A and an N-by-N symmetric positive definite matrix B.
         /// </summary>
         /// <param name="n">
         /// The order of the matrices A and B.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the symmetric positive definite matrix A.
+        /// On entry, the symmetric matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -130,7 +130,7 @@ namespace MatFlat
         /// the lower triangular part of B is not referenced.
         /// </para>
         /// <para>
-        /// On exit, the factor L from the Cholesky factorization <c>B = L * L^H</c>.
+        /// On exit, the factor L from the Cholesky factorization <c>B = L * L^T</c>.
         /// </para>
         /// </param>
         /// <param name="ldb">
@@ -146,7 +146,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -156,7 +156,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (b == null)
@@ -166,7 +166,7 @@ namespace MatFlat
 
             if (ldb < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(ldb));
+                throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldb}'.");
             }
 
             if (w == null)
@@ -190,14 +190,14 @@ namespace MatFlat
 
         /// <summary>
         /// Computes the generalized eigenvalue decomposition (GEVD) of
-        /// N-by-N symmetric positive definite matrices A and B.
+        /// an N-by-N Hermitian matrix A and an N-by-N Hermitian positive definite matrix B.
         /// </summary>
         /// <param name="n">
         /// The order of the matrices A and B.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the symmetric positive definite matrix A.
+        /// On entry, the Hermitian matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -213,7 +213,7 @@ namespace MatFlat
         /// </param>
         /// <param name="b">
         /// <para>
-        /// On entry, the symmetric positive definite matrix B.
+        /// On entry, the Hermitian positive definite matrix B.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of B contains
@@ -237,7 +237,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -247,7 +247,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (b == null)
@@ -257,7 +257,7 @@ namespace MatFlat
 
             if (ldb < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(ldb));
+                throw new ArgumentOutOfRangeException(nameof(ldb), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldb}'.");
             }
 
             if (w == null)
@@ -289,9 +289,9 @@ namespace MatFlat
             {
                 Cholesky(n, b, ldb);
             }
-            catch (MatFlatException)
+            catch (MatrixFactorizationException e)
             {
-                throw new MatFlatException("The right-hand side matrix is not positive definite.");
+                throw new MatrixFactorizationException("GEVD failed. The right-hand side matrix is not positive definite.", e);
             }
 
             // Compute C.
@@ -337,9 +337,9 @@ namespace MatFlat
             {
                 Cholesky(n, b, ldb);
             }
-            catch (MatFlatException)
+            catch (MatrixFactorizationException e)
             {
-                throw new MatFlatException("The right-hand side matrix is not positive definite.");
+                throw new MatrixFactorizationException("GEVD failed. The right-hand side matrix is not positive definite.", e);
             }
 
             // Compute C.
@@ -385,9 +385,9 @@ namespace MatFlat
             {
                 Cholesky(n, b, ldb);
             }
-            catch (MatFlatException)
+            catch (MatrixFactorizationException e)
             {
-                throw new MatFlatException("The right-hand side matrix is not positive definite.");
+                throw new MatrixFactorizationException("GEVD failed. The right-hand side matrix is not positive definite.", e);
             }
 
             // Compute C.
