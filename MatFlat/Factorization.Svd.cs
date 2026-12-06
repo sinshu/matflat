@@ -31,14 +31,14 @@ namespace MatFlat
         /// </param>
         /// <param name="u">
         /// On exit, U contains the M-by-M orthogonal matrix corresponding to the left singular vectors.
-        /// If null, the left singular vectors are not computed.
+        /// If <see langword="null"/>, the left singular vectors are not computed.
         /// </param>
         /// <param name="ldu">
         /// The leading dimension of the array U.
         /// </param>
         /// <param name="vt">
         /// On exit, VT contains the N-by-N orthogonal matrix corresponding to the right singular vectors.
-        /// If null, the right singular vectors are not computed.
+        /// If <see langword="null"/>, the right singular vectors are not computed.
         /// </param>
         /// <param name="ldvt">
         /// The leading dimension of the array VT.
@@ -50,12 +50,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -65,7 +65,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (s == null)
@@ -77,7 +77,7 @@ namespace MatFlat
             {
                 if (ldu < m)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldu));
+                    throw new ArgumentOutOfRangeException(nameof(ldu), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldu}'.");
                 }
             }
 
@@ -85,7 +85,7 @@ namespace MatFlat
             {
                 if (ldvt < n)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldvt));
+                    throw new ArgumentOutOfRangeException(nameof(ldvt), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldvt}'.");
                 }
             }
 
@@ -132,14 +132,14 @@ namespace MatFlat
         /// </param>
         /// <param name="u">
         /// On exit, U contains the M-by-M orthogonal matrix corresponding to the left singular vectors.
-        /// If null, the left singular vectors are not computed.
+        /// If <see langword="null"/>, the left singular vectors are not computed.
         /// </param>
         /// <param name="ldu">
         /// The leading dimension of the array U.
         /// </param>
         /// <param name="vt">
         /// On exit, VT contains the N-by-N orthogonal matrix corresponding to the right singular vectors.
-        /// If null, the right singular vectors are not computed.
+        /// If <see langword="null"/>, the right singular vectors are not computed.
         /// </param>
         /// <param name="ldvt">
         /// The leading dimension of the array VT.
@@ -151,12 +151,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -166,7 +166,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (s == null)
@@ -178,7 +178,7 @@ namespace MatFlat
             {
                 if (ldu < m)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldu));
+                    throw new ArgumentOutOfRangeException(nameof(ldu), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldu}'.");
                 }
             }
 
@@ -186,7 +186,7 @@ namespace MatFlat
             {
                 if (ldvt < n)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldvt));
+                    throw new ArgumentOutOfRangeException(nameof(ldvt), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldvt}'.");
                 }
             }
 
@@ -232,15 +232,15 @@ namespace MatFlat
         /// On exit, the singular values are stored.
         /// </param>
         /// <param name="u">
-        /// On exit, U contains the M-by-M orthogonal matrix corresponding to the left singular vectors.
-        /// If null, the left singular vectors are not computed.
+        /// On exit, U contains the M-by-M unitary matrix corresponding to the left singular vectors.
+        /// If <see langword="null"/>, the left singular vectors are not computed.
         /// </param>
         /// <param name="ldu">
         /// The leading dimension of the array U.
         /// </param>
         /// <param name="vt">
-        /// On exit, VT contains the N-by-N orthogonal matrix corresponding to the right singular vectors.
-        /// If null, the right singular vectors are not computed.
+        /// On exit, VT contains the N-by-N unitary matrix corresponding to the right singular vectors.
+        /// If <see langword="null"/>, the right singular vectors are not computed.
         /// </param>
         /// <param name="ldvt">
         /// The leading dimension of the array VT.
@@ -252,12 +252,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -267,7 +267,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (s == null)
@@ -279,7 +279,7 @@ namespace MatFlat
             {
                 if (ldu < m)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldu));
+                    throw new ArgumentOutOfRangeException(nameof(ldu), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{ldu}'.");
                 }
             }
 
@@ -287,7 +287,7 @@ namespace MatFlat
             {
                 if (ldvt < n)
                 {
-                    throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(ldvt));
+                    throw new ArgumentOutOfRangeException(nameof(ldvt), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{ldvt}'.");
                 }
             }
 

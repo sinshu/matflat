@@ -8,14 +8,14 @@ namespace MatFlat
     {
         /// <summary>
         /// Computes the eigenvalue decomposition (EVD) of
-        /// an N-by-N symmetric positive definite matrix A.
+        /// an N-by-N symmetric matrix A.
         /// </summary>
         /// <param name="n">
         /// The order of the matrix A.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the symmetric positive definite matrix A.
+        /// On entry, the symmetric matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -39,7 +39,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -49,7 +49,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (w == null)
@@ -73,14 +73,14 @@ namespace MatFlat
 
         /// <summary>
         /// Computes the eigenvalue decomposition (EVD) of
-        /// an N-by-N symmetric positive definite matrix A.
+        /// an N-by-N symmetric matrix A.
         /// </summary>
         /// <param name="n">
         /// The order of the matrix A.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the symmetric positive definite matrix A.
+        /// On entry, the symmetric matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -104,7 +104,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -114,7 +114,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (w == null)
@@ -138,14 +138,14 @@ namespace MatFlat
 
         /// <summary>
         /// Computes the eigenvalue decomposition (EVD) of
-        /// an N-by-N symmetric positive definite matrix A.
+        /// an N-by-N Hermitian matrix A.
         /// </summary>
         /// <param name="n">
         /// The order of the matrix A.
         /// </param>
         /// <param name="a">
         /// <para>
-        /// On entry, the symmetric positive definite matrix A.
+        /// On entry, the Hermitian matrix A.
         /// </para>
         /// <para>
         /// The leading N-by-N upper triangular part of A contains
@@ -169,7 +169,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -179,7 +179,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the order of the matrix.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (w == null)

@@ -12,8 +12,10 @@ namespace MatFlat
         /// <para>
         /// <c>A * x = b</c>, or <c>A^T * x = b</c>,
         /// </para>
+        /// <para>
         /// where b and x are N-element vectors and A is an N-by-N
         /// upper or lower triangular matrix.
+        /// </para>
         /// </summary>
         /// <param name="uplo">
         /// Specifies whether the matrix is an upper or lower triangular matrix.
@@ -45,7 +47,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -55,7 +57,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (x == null)
@@ -65,7 +67,7 @@ namespace MatFlat
 
             if (incx <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incx));
+                throw new ArgumentOutOfRangeException(nameof(incx), $"The stride must be greater than or equal to one, but was '{incx}'.");
             }
 
             if (uplo == Uplo.Upper)
@@ -90,7 +92,7 @@ namespace MatFlat
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid enum value.", nameof(transa));
+                    throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
                 }
             }
             else if (uplo == Uplo.Lower)
@@ -114,12 +116,12 @@ namespace MatFlat
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid enum value.", nameof(transa));
+                    throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(uplo));
+                throw new ArgumentException($"The enum value '{uplo}' is not supported.", nameof(uplo));
             }
         }
 
@@ -130,8 +132,10 @@ namespace MatFlat
         /// <para>
         /// <c>A * x = b</c>, or <c>A^T * x = b</c>,
         /// </para>
+        /// <para>
         /// where b and x are N-element vectors and A is an N-by-N
         /// upper or lower triangular matrix.
+        /// </para>
         /// </summary>
         /// <param name="uplo">
         /// Specifies whether the matrix is an upper or lower triangular matrix.
@@ -163,7 +167,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -173,7 +177,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (x == null)
@@ -183,7 +187,7 @@ namespace MatFlat
 
             if (incx <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incx));
+                throw new ArgumentOutOfRangeException(nameof(incx), $"The stride must be greater than or equal to one, but was '{incx}'.");
             }
 
             if (uplo == Uplo.Upper)
@@ -208,7 +212,7 @@ namespace MatFlat
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid enum value.", nameof(transa));
+                    throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
                 }
             }
             else if (uplo == Uplo.Lower)
@@ -232,12 +236,12 @@ namespace MatFlat
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid enum value.", nameof(transa));
+                    throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(uplo));
+                throw new ArgumentException($"The enum value '{uplo}' is not supported.", nameof(uplo));
             }
         }
 
@@ -246,16 +250,18 @@ namespace MatFlat
         /// Solves one of the systems of equations
         /// </para>
         /// <para>
-        /// <c>A * x = b</c>, or <c>A^T * x = b</c>,
+        /// <c>A * x = b</c>, <c>A^T * x = b</c>, <c>A^H * x = b</c>, or <c>conj(A) * x = b</c>,
         /// </para>
+        /// <para>
         /// where b and x are N-element vectors and A is an N-by-N
         /// upper or lower triangular matrix.
+        /// </para>
         /// </summary>
         /// <param name="uplo">
         /// Specifies whether the matrix is an upper or lower triangular matrix.
         /// </param>
         /// <param name="transa">
-        /// Specifies whether the matrix is treated as transposed or not.
+        /// Specifies how the matrix A is transposed or conjugated.
         /// </param>
         /// <param name="n">
         /// The order of the matrix A.
@@ -281,7 +287,7 @@ namespace MatFlat
         {
             if (n <= 0)
             {
-                throw new ArgumentException("The order of the matrix must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The order of the matrix must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -291,7 +297,7 @@ namespace MatFlat
 
             if (lda < n)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'n = {n}', but was '{lda}'.");
             }
 
             if (x == null)
@@ -301,7 +307,7 @@ namespace MatFlat
 
             if (incx <= 0)
             {
-                throw new ArgumentException("The value must be greater than or equal to one.", nameof(incx));
+                throw new ArgumentOutOfRangeException(nameof(incx), $"The stride must be greater than or equal to one, but was '{incx}'.");
             }
 
             if (uplo == Uplo.Upper)
@@ -344,7 +350,7 @@ namespace MatFlat
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid enum value.", nameof(transa));
+                    throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
                 }
             }
             else if (uplo == Uplo.Lower)
@@ -385,12 +391,12 @@ namespace MatFlat
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid enum value.", nameof(transa));
+                    throw new ArgumentException($"The enum value '{transa}' is not supported.", nameof(transa));
                 }
             }
             else
             {
-                throw new ArgumentException("Invalid enum value.", nameof(uplo));
+                throw new ArgumentException($"The enum value '{uplo}' is not supported.", nameof(uplo));
             }
         }
 

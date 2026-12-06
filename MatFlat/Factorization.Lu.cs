@@ -46,12 +46,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -61,7 +61,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (piv == null)
@@ -123,12 +123,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -138,7 +138,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (piv == null)
@@ -200,12 +200,12 @@ namespace MatFlat
         {
             if (m <= 0)
             {
-                throw new ArgumentException("The number of rows must be greater than or equal to one.", nameof(m));
+                throw new ArgumentOutOfRangeException(nameof(m), $"The number of rows must be greater than or equal to one, but was '{m}'.");
             }
 
             if (n <= 0)
             {
-                throw new ArgumentException("The number of columns must be greater than or equal to one.", nameof(n));
+                throw new ArgumentOutOfRangeException(nameof(n), $"The number of columns must be greater than or equal to one, but was '{n}'.");
             }
 
             if (a == null)
@@ -215,7 +215,7 @@ namespace MatFlat
 
             if (lda < m)
             {
-                throw new ArgumentException("The leading dimension must be greater than or equal to the number of rows.", nameof(lda));
+                throw new ArgumentOutOfRangeException(nameof(lda), $"The leading dimension must be greater than or equal to 'm = {m}', but was '{lda}'.");
             }
 
             if (piv == null)
